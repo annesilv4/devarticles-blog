@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { Artigos } from "@/lib/artigos";
 import { notFound } from "next/navigation";
-import Style from "./DetailArtigo.module.css";
 import Link from "next/link";
+import Style from "./DetailArtigo.module.css";
+import Print from "../../components/Print";
+import Card from "../../components/Card";
+import ReadingProgress from "../../components/ReadingProgress";
+import { formatDate, getArtigo, getArtigos, getCategoria, paragraphs, readingTime } from "@/lib/blog";
 
 interface ArtigoPageProps {
     params: Promise<{
@@ -12,19 +15,15 @@ interface ArtigoPageProps {
 
 export const dynamic = "force-static";
 
-async function getArtigo(slug: string) {
-    return Artigos.find((item) => item.slug === slug);
-}
-
 export async function generateStaticParams() {
-    return Artigos.map((artigo) => ({
+    return getArtigos().map((artigo) => ({
         slug: artigo.slug,
     }));
 }
 
 export async function generateMetadata({ params }: ArtigoPageProps): Promise<Metadata> {
     const { slug } = await params;
-    const artigo = await getArtigo(slug);
+    const artigo = getArtigo(slug);
 
     if (!artigo) {
         return {
@@ -40,47 +39,118 @@ export async function generateMetadata({ params }: ArtigoPageProps): Promise<Met
             title: `${artigo.title} | DevArticles`,
             description: artigo.description,
             images: [`${artigo.image}`],
-        }
+        },
     };
 }
 
 export default async function ArtigoPage({ params }: ArtigoPageProps) {
     const { slug } = await params;
-    const artigo = await getArtigo(slug);
+    const artigo = getArtigo(slug);
 
     if (!artigo) {
         return notFound();
     }
 
-    const datePt = new Date(artigo.date).toLocaleDateString("pt-BR", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-    });
+    const categoria = getCategoria(artigo.category);
+    const datePt = formatDate(artigo.date);
+    const minutos = readingTime(artigo);
+
+    // Continue lendo: primeiro do mesmo assunto, depois os mais recentes
+    const outros = getArtigos().filter((a) => a.id !== artigo.id);
+    const relacionados = [
+        ...outros.filter((a) => a.category === artigo.category),
+        ...outros.filter((a) => a.category !== artigo.category),
+    ].slice(0, 3);
 
     return (
         <>
-            <div className={Style.detalhes}>
-                <div className={Style.detalhes__container}>
-                    <Link href="/" className={Style.detalhes__voltar}>
-                        Voltar
-                    </Link>
-                    <section className={Style.detalhes__content}>
-                        <figure className={Style.content__image}>
-                            <img className={Style.detalhes__image} src={artigo.image} alt={`Poster do artigo ${artigo.title}`} />
-                        </figure>
-                        <article className={Style.detalhes__info}>
-                            <h2>{artigo.title}</h2>
-                            <div className={Style.detalhes__info__meta}>
-                                <span>{artigo.author}</span>
-                                <span>{datePt}</span>
+            <ReadingProgress target="texto" />
+            <article className={Style.detalhes}>
+                <header className={`wrap ${Style.detalhes__header}`}>
+                    <nav aria-label="Trilha de navegação" className={Style.detalhes__crumbs}>
+                        <ol>
+                            <li>
+                                <Link href="/">Início</Link>
+                            </li>
+                            {categoria && (
+                                <li>
+                                    <Link href={`/categorias/${categoria.slug}`}>{categoria.name}</Link>
+                                </li>
+                            )}
+                        </ol>
+                    </nav>
+                    <div className={Style.detalhes__headline}>
+                        <h1 className={Style.detalhes__title}>{artigo.title}</h1>
+                        <p className={Style.detalhes__dek}>{artigo.content}</p>
+                    </div>
+                </header>
+
+                <figure className={`wrap ${Style.detalhes__figure}`}>
+                    <Print
+                        src={artigo.image}
+                        alt={`Imagem de capa do artigo ${artigo.title}`}
+                        sizes="(max-width: 1280px) 100vw, 1200px"
+                        mode="develop"
+                        preload
+                        className={Style.detalhes__image}
+                    />
+                </figure>
+
+                <div className={`wrap ${Style.detalhes__body}`}>
+                    <aside className={Style.detalhes__meta} aria-label="Sobre este artigo">
+                        <dl>
+                            <div>
+                                <dt>Por</dt>
+                                <dd className={Style.meta__author}>{artigo.author}</dd>
                             </div>
-                            <p>{artigo.content}</p>
-                            <p>{artigo.description}</p>
-                        </article>
-                    </section>
+                            <div>
+                                <dt>Publicado em</dt>
+                                <dd>
+                                    <time dateTime={artigo.date}>{datePt}</time>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Leitura</dt>
+                                <dd>{minutos} minutos</dd>
+                            </div>
+                            {categoria && (
+                                <div>
+                                    <dt>Assunto</dt>
+                                    <dd>
+                                        <Link href={`/categorias/${categoria.slug}`} className={Style.meta__link}>
+                                            {categoria.name}
+                                        </Link>
+                                    </dd>
+                                </div>
+                            )}
+                        </dl>
+                    </aside>
+
+                    <div id="texto" className={Style.detalhes__info}>
+                        {paragraphs(artigo.description).map((p, i) => (
+                            <p key={i}>{p}</p>
+                        ))}
+                        <p className={Style.detalhes__end}>
+                            <Link href="/" className={Style.detalhes__voltar}>
+                                Voltar para o início
+                            </Link>
+                        </p>
+                    </div>
                 </div>
-            </div>
+            </article>
+
+            <section className={`wrap ${Style.related}`} aria-labelledby="continue">
+                <h2 id="continue" className={Style.related__title}>
+                    Continue lendo
+                </h2>
+                <ul className={Style.related__list}>
+                    {relacionados.map((a) => (
+                        <li key={a.id}>
+                            <Card artigo={a} variant="text" />
+                        </li>
+                    ))}
+                </ul>
+            </section>
         </>
     );
 }

@@ -4,16 +4,29 @@ import Card from "../Card";
 
 type GridProps = {
     artigos: Artigo[];
-}
+    query?: string;
+    showCategory?: boolean;
+    /** Gera o resumo de cada item (ex.: trecho com o termo buscado). */
+    excerptFor?: (artigo: Artigo) => string;
+};
 
-const Grid = ({ artigos }: GridProps) => {
+/** Lista editorial de artigos (arquivo, categorias e busca). */
+const Grid = ({ artigos, query, showCategory = true, excerptFor }: GridProps) => {
     return (
-        <section className={Style.grid}>
+        <ol className={Style.grid}>
             {artigos.map((artigo) => (
-                <Card key={artigo.id} artigo={artigo} />
+                <li key={artigo.id}>
+                    <Card
+                        artigo={artigo}
+                        variant="row"
+                        query={query}
+                        showCategory={showCategory}
+                        excerpt={excerptFor?.(artigo)}
+                    />
+                </li>
             ))}
-        </section>
-    )
-}
+        </ol>
+    );
+};
 
 export default Grid;

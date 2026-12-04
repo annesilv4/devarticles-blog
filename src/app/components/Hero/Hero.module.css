@@ -1,0 +1,128 @@
+.hero {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+}
+
+/* A cópia em cianótipo ocupa a direita e "sangra" até a borda da tela */
+.hero__media {
+  grid-column: 6 / -1;
+  grid-row: 1;
+  margin-right: calc(-1 * var(--gutter));
+  display: block;
+}
+
+.hero__print {
+  aspect-ratio: 5 / 4;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.hero__text {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.hero__category {
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--cyan);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.hero__category:hover {
+  border-bottom-color: currentColor;
+}
+
+/* O título avança sobre a imagem, cada linha numa tira de papel */
+.hero__title {
+  font-size: var(--step-6);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-optical-sizing: auto;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.hero__title span {
+  background: var(--paper);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.18em 0.04em 0;
+  transition: color 0.25s ease;
+}
+
+.hero__title a:hover span {
+  color: var(--cyan);
+}
+
+.hero__dek {
+  font-family: var(--font-text), Georgia, serif;
+  font-size: var(--step-2);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 29rem;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: var(--step-0);
+  color: var(--ink-faint);
+}
+
+.hero__author {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding-top: 0;
+  }
+
+  .hero__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__media {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .hero__print {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+
+  .hero__text {
+    margin-top: -3.25rem;
+    gap: 1rem;
+  }
+
+  .hero__category {
+    background: var(--paper);
+    padding: 0.5rem 0.9rem 0.25rem 0;
+  }
+
+  .hero__title {
+    font-size: clamp(2.25rem, 10vw, 3.25rem);
+  }
+
+  .hero__dek {
+    font-size: var(--step-1);
+  }
+}

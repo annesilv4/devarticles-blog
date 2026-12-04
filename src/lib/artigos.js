@@ -1,6 +1,7 @@
 export const Artigos = [
     {
         id: 1,
+        category: "front-end",
         title: "Introdução ao React: construindo interfaces modernas",
         slug: "introducao-ao-react",
         author: "Ana Silva",
@@ -19,6 +20,7 @@ Para começar, basta criar um projeto com o comando npx create-react-app meu-app
     },
     {
         id: 2,
+        category: "front-end",
         title: "Next.js 15: o guia completo de App Router",
         slug: "nextjs-15-app-router",
         author: "Carlos Mendes",
@@ -37,6 +39,7 @@ Para migrar do Pages Router para o App Router, a Vercel oferece um guia de coexi
     },
     {
         id: 3,
+        category: "front-end",
         title: "TypeScript para iniciantes: tipagem estática no front-end",
         slug: "typescript-para-iniciantes",
         author: "Fernanda Costa",
@@ -55,6 +58,7 @@ Com a adoção massiva do TypeScript pela comunidade, praticamente todos os paco
     },
     {
         id: 4,
+        category: "css",
         title: "CSS Grid vs Flexbox: quando usar cada um",
         slug: "css-grid-vs-flexbox",
         author: "Bruno Oliveira",
@@ -73,6 +77,7 @@ Para dominar ambos, a prática é fundamental. Ferramentas como o Firefox DevToo
     },
     {
         id: 5,
+        category: "back-end",
         title: "Node.js e Express: criando APIs REST do zero",
         slug: "nodejs-express-api-rest",
         author: "Juliana Ramos",
@@ -91,6 +96,7 @@ Para finalizar, é importante considerar segurança desde o início: use variáv
     },
     {
         id: 6,
+        category: "ferramentas",
         title: "Git e GitHub: fluxo de trabalho profissional",
         slug: "git-github-fluxo-profissional",
         author: "Rafael Torres",
@@ -109,6 +115,7 @@ A proteção de branches é uma funcionalidade do GitHub que impede pushes diret
     },
     {
         id: 7,
+        category: "qualidade",
         title: "Testes no front-end com Vitest e React Testing Library",
         slug: "testes-frontend-vitest-rtl",
         author: "Patrícia Lima",
@@ -127,6 +134,7 @@ Para projetos Next.js, a configuração envolve algumas particularidades: é nec
     },
     {
         id: 8,
+        category: "css",
         title: "Tailwind CSS: produtividade com utility-first CSS",
         slug: "tailwind-css-utility-first",
         author: "Diego Ferreira",
@@ -145,6 +153,7 @@ Para equipes e projetos grandes, o plugin Prettier para Tailwind CSS organiza au
     },
     {
         id: 9,
+        category: "qualidade",
         title: "Performance web: otimizando Core Web Vitals",
         slug: "performance-web-core-web-vitals",
         author: "Mariana Souza",
@@ -163,6 +172,7 @@ Para medir e monitorar a performance, o Lighthouse (disponível no Chrome DevToo
     },
     {
         id: 10,
+        category: "ferramentas",
         title: "Docker para desenvolvedores front-end",
         slug: "docker-para-desenvolvedores-frontend",
         author: "Lucas Barbosa",

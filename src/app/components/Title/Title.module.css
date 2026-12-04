@@ -1,17 +1,38 @@
-.title {
-  padding: 1rem 2rem;
-  color: #000000;
-  font-size: 2rem;
-  text-align: center;
-  position: relative;
+.title__wrap {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
-.title::after {
-  content: "";
-  display: block;
-  width: 200px;
-  height: 4px;
-  background-color: var(--txt-thirdary);
-  margin: 8px auto 0;
-  border-radius: 2px;
+.title {
+  font-size: var(--step-4);
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.title__description {
+  margin-top: 0.5rem;
+  font-family: var(--font-text), Georgia, serif;
+  font-size: var(--step-1);
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.title__link {
+  flex-shrink: 0;
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--cyan);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+}
+
+.title__link:hover {
+  border-bottom-width: 2px;
 }
